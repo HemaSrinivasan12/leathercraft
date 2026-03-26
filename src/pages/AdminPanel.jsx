@@ -106,7 +106,7 @@ const AdminPanel = () => {
 
       // Fetch products
       const productsRes = await api.get('/products');
-      setProducts(productsRes.data.data || []);
+      setProducts(productsRes.data || []);
 
       // Fetch users
       const usersRes = await api.get('/admin/users');
@@ -114,11 +114,12 @@ const AdminPanel = () => {
 
       // Calculate stats
       const ordersData = ordersRes.data.data || [];
+      const productsData = productsRes.data || [];
       setStats({
         totalOrders: ordersData.length,
         totalUsers: usersRes.data.data?.length || 0,
         totalFeedbacks: feedbacksRes.data.data?.length || 0,
-        totalProducts: productsRes.data.data?.length || 0,
+        totalProducts: productsData.length,
         pendingOrders: ordersData.filter(o => o.status === 'pending').length
       });
     } catch (error) {
